@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EventSystem : MonoBehaviour {
@@ -25,8 +26,11 @@ public class EventSystem : MonoBehaviour {
     private bool eventActive;
     private int chunkIndex;
     private int chunkSetLength;
+    private SuspicionMeter susMeter;
+    private static EventSystem eventSystem;
 
     void Start() {
+        eventSystem = this;
         StartCoroutine(EventDelayTimer(startDelay));
         baseSetWeights = new float[baseSetArray.Length];
         eventSetWeights = new float[eventSetArray.Length];
@@ -35,6 +39,12 @@ public class EventSystem : MonoBehaviour {
         }
         for(int X = 0; X < eventSetWeights.Length; X++) {
             eventSetWeights[X] = eventSetArray[X].chunkSetProbability;
+        }
+        susMeter = GetComponent<SuspicionMeter>();
+        if(!susMeter) {
+            Debug.LogError("Missing SusMeter script on event system!");
+            Debug.Log("Adding new SusMeter script to event system.");
+            transform.AddComponent<SuspicionMeter>();
         }
     }
 
@@ -60,7 +70,7 @@ public class EventSystem : MonoBehaviour {
             if(Random.value < eventProbabilty) {
                 eventProbabilty = 0.0f;
                 toggleEvents = false;
-                //eventActive = true;
+                eventActive = true;
                 EventDelayTimer(eventDelay);
                 SelectedChunk = GetRandonChunk(eventSetWeights);
                 selectedSet = eventSetArray[SelectedChunk];
@@ -101,7 +111,7 @@ public class EventSystem : MonoBehaviour {
         toggleEvents = true;
     }
 
-    private int GetRandonChunk(float[] weights) { //Picks a random chunk, based on each chunks provided probabilty. Can be adjusted in the future, to use Chunk Arrays in Chunk Data, and work through them if we wanted biomes, multichunk events etc.
+    private int GetRandonChunk(float[] weights) {
         float totalWeight = 0.0f;
         for(int X = 0; X < weights.Length; X++) {
             totalWeight += weights[X];
@@ -125,9 +135,13 @@ public class EventSystem : MonoBehaviour {
         waitTime = Mathf.Clamp01(eventWaitTime / maxEventWaitTime);
     }
     
-    public void EventOver() { //Currently not used. Call once event is complete, to allow for spawning more events.
-        eventActive = false;
-        EventDelayTimer(eventDelay);
+    public static void EventOver(bool pass, float suspicion) { //Will improve at some point but it works.
+        Debug.Log("Event Over!");
+        eventSystem.eventActive = false;
+        eventSystem.EventDelayTimer(eventSystem.eventDelay);
+        if(!pass) {
+            eventSystem.susMeter.IncreaseSuspicion(suspicion);
+        }
     }
 
     private void LogDebug() {
@@ -141,4 +155,9 @@ public class EventSystem : MonoBehaviour {
             }
         }
     }
+
+    public string ActiveEvent() {
+        return selectedSet.chunkSetName;
+    }
+    
 }
