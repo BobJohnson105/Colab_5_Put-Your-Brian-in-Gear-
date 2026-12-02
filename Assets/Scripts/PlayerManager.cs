@@ -50,7 +50,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(pedal.pedalValue);
+        //Debug.Log(pedal.pedalValue);
         speed = 10f + (maxSpeed * pedal.pedalValue);
         VectorDot();
         yaw = steeringWheel.steeringValue;

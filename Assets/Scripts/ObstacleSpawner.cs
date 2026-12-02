@@ -29,7 +29,7 @@ public class ObstacleSpawner : MonoBehaviour
     {
         while(obstaclesInScene.Count < maxObstacles)
         {
-            GameObject car = Instantiate(npcCars[Random.Range(0, npcCars.Length)], lanes[Random.Range(0, 2)]);
+            GameObject car = Instantiate(npcCars[Random.Range(0, npcCars.Length)], lanes[Random.Range(0, lanes.Length)]);
             obstaclesInScene.Add(car);
             float spawnDelay = Random.Range(minSpawnDelay, maxSpawnDelay);
             yield return new WaitForSeconds(spawnDelay);
