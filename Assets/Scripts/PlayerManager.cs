@@ -7,6 +7,7 @@ public class PlayerManager : MonoBehaviour
     public static PlayerManager instance { get; private set; }
     public float speed;
 
+    public Camera mainCam;
     public Transform carPivot;
     public Transform carChassis;
 
@@ -17,9 +18,11 @@ public class PlayerManager : MonoBehaviour
 
     public float maxAngleRotate;
     public Vector3 rotateTarget;
+    private Vector3 camRotateTarget;
 
     public float howForwards;
     public Transform target;
+    public Transform lookTarget;
     public float targetDistance;
 
     public SteeringWheel steeringWheel;
@@ -49,14 +52,17 @@ public class PlayerManager : MonoBehaviour
         yaw = steeringWheel.steeringValue;
         yaw = Mathf.Clamp(yaw, -1, 1);
         target.localPosition = new Vector3(yaw * maxAngleRotate, target.localPosition.y, target.localPosition.z);
+        lookTarget.localPosition = new Vector3(yaw * maxAngleRotate * 0.01f, lookTarget.localPosition.y, lookTarget.localPosition.z);
         rotateTarget = target.position - carPivot.transform.position;
+        camRotateTarget = lookTarget.position - mainCam.transform.position;
         float singleStep = rotateSpeed * Time.deltaTime;
         //Vector3 newDirection = Vector3.RotateTowards(transform.forward, rotateTarget, singleStep, 0.0f);
         //Debug.DrawRay(transform.position, newDirection, Color.red);
         carPivot.transform.rotation = Quaternion.Slerp(carPivot.rotation, Quaternion.LookRotation(rotateTarget), singleStep);
-        
-            //yRotate = Mathf.Clamp(yRotate + (yaw * Time.deltaTime * rotateSpeed), -maxAngleRotate, maxAngleRotate);
-            //carPivot.transform.rotation = Quaternion.Euler(0, yRotate, 0);
+        mainCam.transform.rotation = Quaternion.Slerp(mainCam.transform.rotation, Quaternion.LookRotation(camRotateTarget), singleStep);
+
+        //yRotate = Mathf.Clamp(yRotate + (yaw * Time.deltaTime * rotateSpeed), -maxAngleRotate, maxAngleRotate);
+        //carPivot.transform.rotation = Quaternion.Euler(0, yRotate, 0);
         carChassis.transform.position += new Vector3(yaw * yawSpeed, 0, 0) * Time.deltaTime;
     }
 
