@@ -1,82 +1,61 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+[RequireComponent(typeof(Rigidbody))]
 public class PhysicalButton : MonoBehaviour
 {
-    [Header("Button")]
-    public Transform buttonTop;
-    public float pressDepth = 0.05f;
-    public float pressSpeed = 0.25f;   // units per second
-
-    [Header("Detection (local to this object)")]
-    public Vector3 detectionCenter = new Vector3(0f, 0.1f, 0f);
-    public Vector3 detectionSize = new Vector3(0.5f, 0.2f, 0.5f);
-    public LayerMask detectionLayers = ~0;   // everything by default
+    [Header("Per-button settings (edit on each instance)")]
+    public float pressDepth = 0.05f;     // max distance it can travel down (world units)
+    public float springStrength = 100f;  // how hard it pushes back up
+    public float damping = 10f;          // stops it bouncing
 
     [Header("Events")]
     public UnityEvent onPressed;
     public UnityEvent onReleased;
 
-    private Vector3 startPosition;
-    private bool eventFired;
+    private Rigidbody rb;
+    private Vector3 restPosition;
+    private bool isDown;
 
     void Start()
     {
-        startPosition = buttonTop.localPosition;
+        rb = GetComponent<Rigidbody>();
+        rb.useGravity = false;
+        rb.isKinematic = false;
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+
+        restPosition = transform.position;
+        Debug.Log($"[{name}] Button ready", this);
     }
 
     void FixedUpdate()
     {
-        bool shouldBeDown = IsSomethingOnButton();
+        Vector3 down = Vector3.down;
 
-        Vector3 target = startPosition;
-        if (shouldBeDown)
-            target.y -= pressDepth;
+        // How far down are we? (0 = rest, pressDepth = fully down)
+        float travel = Vector3.Dot(rb.position - restPosition, down);
 
-        buttonTop.localPosition = Vector3.MoveTowards(
-            buttonTop.localPosition,
-            target,
-            pressSpeed * Time.fixedDeltaTime
-        );
+        // Spring + damping pushing back up
+        float speedAlongDown = Vector3.Dot(rb.GetPointVelocity(rb.position), down);
+        float force = -(travel * springStrength) - (speedAlongDown * damping);
+        rb.AddForce(down * force, ForceMode.Force);
 
-        float currentDepth = startPosition.y - buttonTop.localPosition.y;
+        // Clamp: stay on the down line, between rest and pressDepth
+        travel = Mathf.Clamp(travel, 0f, pressDepth);
+        rb.position = restPosition + down * travel;
 
-        if (shouldBeDown && !eventFired && currentDepth >= pressDepth - 0.001f)
+        // Events
+        if (!isDown && travel >= pressDepth * 0.95f)
         {
-            eventFired = true;
+            isDown = true;
+            Debug.Log($"[{name}] PRESSED", this);
             onPressed.Invoke();
         }
-        else if (!shouldBeDown && eventFired && currentDepth <= 0.001f)
+        else if (isDown && travel <= pressDepth * 0.05f)
         {
-            eventFired = false;
+            isDown = false;
+            Debug.Log($"[{name}] RELEASED", this);
             onReleased.Invoke();
         }
-    }
-
-    bool IsSomethingOnButton()
-    {
-        Collider[] hits = Physics.OverlapBox(
-            transform.TransformPoint(detectionCenter),
-            detectionSize * 0.5f,
-            transform.rotation,
-            detectionLayers,
-            QueryTriggerInteraction.Ignore
-        );
-
-        foreach (Collider hit in hits)
-        {
-            // Ignore the button's own colliders (base and top)
-            if (hit.transform.IsChildOf(transform) || hit.transform == transform)
-                continue;
-            return true;
-        }
-        return false;
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.green;
-        Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
-        Gizmos.DrawWireCube(detectionCenter, detectionSize);
     }
 }

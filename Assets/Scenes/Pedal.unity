@@ -377,13 +377,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   buttonTop: {fileID: 360097161}
-  pressDepth: 10.4
-  pressSpeed: 13.99
-  detectionCenter: {x: 0, y: 0.04, z: -0.17}
+  pressDepth: 0.5
+  pressSpeed: 5
+  detectionCenter: {x: 0, y: 0, z: -0.17}
   detectionSize: {x: 0.92, y: 0.95, z: 0.02}
-  detectionLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
   onPressed:
     m_PersistentCalls:
       m_Calls: []
