@@ -377,9 +377,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   buttonTop: {fileID: 360097161}
-  pressDepth: 4.77
-  pressSpeed: 10.73
+  pressDepth: 10.4
+  pressSpeed: 13.99
+  detectionCenter: {x: 0, y: 0.04, z: -0.17}
+  detectionSize: {x: 0.92, y: 0.95, z: 0.02}
+  detectionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   onPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  onReleased:
     m_PersistentCalls:
       m_Calls: []
 --- !u!65 &360097163
@@ -906,7 +914,7 @@ Transform:
   m_GameObject: {fileID: 894132625}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.16749, y: -0.177, z: 2.7636}
+  m_LocalPosition: {x: 0.394, y: 0.67, z: 2.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1144,7 +1152,7 @@ Transform:
   m_GameObject: {fileID: 1197932572}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.685}
   m_LocalScale: {x: 1, y: 1, z: 0.67886}
   m_ConstrainProportionsScale: 0
   m_Children: []
