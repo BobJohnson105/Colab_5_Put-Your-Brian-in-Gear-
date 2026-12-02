@@ -5,6 +5,7 @@ public class PlayerManager : MonoBehaviour
     //Player manager singleton to store key game variables and information
 
     public static PlayerManager instance { get; private set; }
+    public float maxSpeed;
     public float speed;
 
     public Camera mainCam;
@@ -26,6 +27,7 @@ public class PlayerManager : MonoBehaviour
     public float targetDistance;
 
     public SteeringWheel steeringWheel;
+    public PedalController pedal;
 
     private void Awake()
     {
@@ -48,6 +50,8 @@ public class PlayerManager : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(pedal.pedalValue);
+        speed = 10f + (maxSpeed * pedal.pedalValue);
         VectorDot();
         yaw = steeringWheel.steeringValue;
         yaw = Mathf.Clamp(yaw, -1, 1);

@@ -60,6 +60,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _RoughnessScale: 0.5
+    - _Strength: -0.0001
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
