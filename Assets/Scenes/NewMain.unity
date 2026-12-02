@@ -233,7 +233,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 110
+  field of view: 122
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -2208,6 +2208,14 @@ PrefabInstance:
     - target: {fileID: 3456633515776126095, guid: 5b7d618cf3615df4299c3f852acfd7ce, type: 3}
       propertyPath: m_Name
       value: PedalBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756579849973707966, guid: 5b7d618cf3615df4299c3f852acfd7ce, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5681420632090550040, guid: 5b7d618cf3615df4299c3f852acfd7ce, type: 3}
+      propertyPath: pedalValue
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9188264442534491131, guid: 5b7d618cf3615df4299c3f852acfd7ce, type: 3}
       propertyPath: m_LocalPosition.x
