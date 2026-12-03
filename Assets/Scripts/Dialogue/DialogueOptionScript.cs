@@ -16,9 +16,11 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
     private Rigidbody rb;
 
     public WordData wordDataRef;
-    private string currentWordNeeded;
 
     public TextMeshPro optionText;
+
+    [SerializeField] int currentWordNumber;
+    private int currentWordNeededNumber;
 
     private void Awake()
     {
@@ -30,8 +32,6 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
     void Start()
     {
         PushBox();
-
-        currentWordNeeded = "Hi Officer";
 
         dialogueDisplayManagerScript = FindAnyObjectByType<DialogueDisplayManager>();
     }
@@ -83,15 +83,18 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
 
     private void CheckIsRightWord()
     {
-        if (wordDataRef.assignedWord == currentWordNeeded)
+        if (wordDataRef.orderInSentance == currentWordNumber)
         {
             Debug.Log("Correct word");
-        }
+        }       
+        
         else
         {
             Debug.Log("Incorrect Word");
         }
     }
+
+
 
     // Update is called once per frame
     void Update()

@@ -3,16 +3,27 @@ using UnityEngine;
 
 public class DialogueDisplayManager : MonoBehaviour
 {
-    public TextMeshProUGUI speechText;
+    public DialogueOptionScript dialogueOptionScript;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        speechText.text = "hi";
-    }
+    public TextMeshProUGUI speechText_1;
+    public TextMeshProUGUI speechText_2;
+    public TextMeshProUGUI speechText_3;
+    public TextMeshProUGUI speechText_4;
+    public TextMeshProUGUI speechText_5;
 
    public void UpdateSpeechText(string newText)
    {
-        speechText.text = newText;
+        switch (dialogueOptionScript.currentWordNumber)
+        {
+            case 1:
+                speechText_1.text = newText;
+                break;
+
+
+
+        }
+        
+        
+        
     }
 }
