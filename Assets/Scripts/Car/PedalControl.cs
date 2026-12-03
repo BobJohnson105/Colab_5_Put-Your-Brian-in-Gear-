@@ -34,6 +34,8 @@ public class PedalController : MonoBehaviour
         pedalJoint.spring = spring;
         pedalJoint.useSpring = true;
         pedalJoint.useLimits = true;
+
+        pedalValue = 0f;
     }
 
     private void Update()
@@ -49,6 +51,11 @@ public class PedalController : MonoBehaviour
         );
 
         pedalValue = Mathf.Clamp01(pedalValue);
+
+        if (float.IsNaN(pedalValue))
+        {
+            pedalValue = 0;
+        }
 
         // Read how far the pedal is pressed
         float accelerationInput = pedalController.pedalValue;
