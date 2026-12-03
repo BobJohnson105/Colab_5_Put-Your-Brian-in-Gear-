@@ -1677,6 +1677,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainUICanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4925043516545987165, guid: 396d7950c71538845ae26cfb8f429c74, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4925043516545987165, guid: 396d7950c71538845ae26cfb8f429c74, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4925043516545987165, guid: 396d7950c71538845ae26cfb8f429c74, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4925043516545987165, guid: 396d7950c71538845ae26cfb8f429c74, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 567
+      objectReference: {fileID: 0}
+    - target: {fileID: 4925043516545987165, guid: 396d7950c71538845ae26cfb8f429c74, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -189
+      objectReference: {fileID: 0}
     - target: {fileID: 7954501855292154138, guid: 396d7950c71538845ae26cfb8f429c74, type: 3}
       propertyPath: m_Pivot.x
       value: 0
