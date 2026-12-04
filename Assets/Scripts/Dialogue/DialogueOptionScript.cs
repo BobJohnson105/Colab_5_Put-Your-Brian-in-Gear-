@@ -9,7 +9,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
     public GameObject optionBox;
     
     private float launchForce = 0.2f;
-    private float tumbleForce = 0.1f;
+    //private float tumbleForce = 0.1f;
 
     private DialogueDisplayManager dialogueDisplayManagerScript;
 
@@ -19,7 +19,6 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
 
     public TextMeshPro optionText;
 
-    [SerializeField] int currentWordNumber;
     private int currentWordNeededNumber;
 
     private void Awake()
@@ -41,15 +40,14 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
         tenticleSystem.Play();
         Destroy(optionBox);
         StartCoroutine("DestroyObject");
-        CheckIsRightWord();
         dialogueDisplayManagerScript.UpdateSpeechText(wordDataRef.assignedWord);
+        dialogueDisplayManagerScript.CheckIsRightWord(wordDataRef.orderInSentance, wordDataRef.isHumanWord);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("Hovering");
         launchForce = 2f;
-        tumbleForce = 0.5f;
+        //tumbleForce = 0.5f;
         PushBox();
     }
 
@@ -74,27 +72,12 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
             rb.AddForce(randomDirection * launchForce, ForceMode.Impulse);
 
             // random rotational spin
-            Vector3 randomTorque = Random.insideUnitSphere * tumbleForce;
-            rb.AddTorque(randomTorque, ForceMode.Impulse);
+            //Vector3 randomTorque = Random.insideUnitSphere * tumbleForce;
+            //rb.AddTorque(randomTorque, ForceMode.Impulse);
         }
 
         
     }
-
-    private void CheckIsRightWord()
-    {
-        if (wordDataRef.orderInSentance == currentWordNumber)
-        {
-            Debug.Log("Correct word");
-        }       
-        
-        else
-        {
-            Debug.Log("Incorrect Word");
-        }
-    }
-
-
 
     // Update is called once per frame
     void Update()

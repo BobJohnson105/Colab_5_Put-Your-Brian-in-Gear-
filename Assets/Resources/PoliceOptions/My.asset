@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca3edf4e5af3259448279532e5015f27, type: 3}
   m_Name: My
   m_EditorClassIdentifier: Assembly-CSharp::WordData
-  assignedWord: Officer
-  orderInSentance: 2
+  assignedWord: My
+  orderInSentance: 4
   isHumanWord: 1

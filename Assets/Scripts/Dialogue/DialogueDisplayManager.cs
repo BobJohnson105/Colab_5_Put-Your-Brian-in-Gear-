@@ -3,27 +3,66 @@ using UnityEngine;
 
 public class DialogueDisplayManager : MonoBehaviour
 {
-    public DialogueOptionScript dialogueOptionScript;
-    
+    public int currentWordNumber;
+
     public TextMeshProUGUI speechText_1;
     public TextMeshProUGUI speechText_2;
     public TextMeshProUGUI speechText_3;
     public TextMeshProUGUI speechText_4;
     public TextMeshProUGUI speechText_5;
 
+    private TextMeshProUGUI currentEditingText;
+
+    void Start()
+    {
+        currentWordNumber = 0;
+    }
+
    public void UpdateSpeechText(string newText)
    {
-        switch (dialogueOptionScript.currentWordNumber)
+        currentWordNumber++;
+
+        switch (currentWordNumber)
         {
             case 1:
                 speechText_1.text = newText;
+                currentEditingText = speechText_1;
+                break;
+            case 2:
+                speechText_2.text = newText;
+                currentEditingText = speechText_2;
+                break;
+            case 3:
+                speechText_3.text = newText;
+                currentEditingText = speechText_3;
+                break;
+            case 4:
+                speechText_4.text = newText;
+                currentEditingText = speechText_4;
+                break;
+            case 5:
+                speechText_5.text = newText;
+                currentEditingText = speechText_5;
                 break;
 
+        } 
+       
+
+    }
 
 
+    public void CheckIsRightWord(int orderInSentance, bool isHumanWord)
+    {
+        if (orderInSentance == currentWordNumber && isHumanWord)
+        {
+            Debug.Log("Correct word");
+            currentEditingText.color = new Color32(136, 186, 58, 255);
         }
-        
-        
-        
+
+        else
+        {
+            Debug.Log("Incorrect Word");
+           currentEditingText.color = new Color32(186, 81, 58, 255);
+        }
     }
 }

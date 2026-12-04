@@ -259,7 +259,7 @@ Transform:
   m_GameObject: {fileID: 125092180}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.34, y: 3.53, z: 2.2425199}
+  m_LocalPosition: {x: 3.34, y: 2.37, z: 2.2425199}
   m_LocalScale: {x: 43.317936, y: 0.14383, z: 63.99688}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2152,7 +2152,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9341ab7eb9fe9d488a4b8787edffd9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialofueDisplayManager
-  speechText: {fileID: 164577271}
+  currentWordNumber: 0
+  speechText_1: {fileID: 164577271}
+  speechText_2: {fileID: 380012702}
+  speechText_3: {fileID: 1015751149}
+  speechText_4: {fileID: 1687720861}
+  speechText_5: {fileID: 635222332}
 --- !u!4 &1664522512
 Transform:
   m_ObjectHideFlags: 0
