@@ -1,12 +1,14 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EventSystem : MonoBehaviour {
     [Header("Chunks")]
-    [SerializeField] private ChunkData[] baseChunkArray;
-    [SerializeField] private ChunkData[] eventChunkArray;
-    private float[] baseChunkWeights;
-    private float[] eventChunkWeights;
+    [SerializeField] private ChunkSet[] baseSetArray;
+    [SerializeField] private ChunkSet[] eventSetArray;
+    private ChunkSet selectedSet;
+    private float[] baseSetWeights;
+    private float[] eventSetWeights;
     [Header("Timers & Delays")]
     [SerializeField] private float startDelay;
     [SerializeField] private float eventDelay;
@@ -22,16 +24,27 @@ public class EventSystem : MonoBehaviour {
     private float waitTime;
     private bool toggleEvents;
     private bool eventActive;
+    private int chunkIndex;
+    private int chunkSetLength;
+    private SuspicionMeter susMeter;
+    private static EventSystem eventSystem;
 
     void Start() {
+        eventSystem = this;
         StartCoroutine(EventDelayTimer(startDelay));
-        baseChunkWeights = new float[baseChunkArray.Length];
-        eventChunkWeights = new float[eventChunkArray.Length];
-        for(int X = 0; X < baseChunkWeights.Length; X++) {
-            baseChunkWeights[X] = baseChunkArray[X].ChunkProbabilty;
+        baseSetWeights = new float[baseSetArray.Length];
+        eventSetWeights = new float[eventSetArray.Length];
+        for(int X = 0; X < baseSetArray.Length; X++) {
+            baseSetWeights[X] = baseSetArray[X].chunkSetProbability;
         }
-        for(int X = 0; X < eventChunkWeights.Length; X++) {
-            eventChunkWeights[X] = eventChunkArray[X].ChunkProbabilty;
+        for(int X = 0; X < eventSetWeights.Length; X++) {
+            eventSetWeights[X] = eventSetArray[X].chunkSetProbability;
+        }
+        susMeter = GetComponent<SuspicionMeter>();
+        if(!susMeter) {
+            Debug.LogError("Missing SusMeter script on event system!");
+            Debug.Log("Adding new SusMeter script to event system.");
+            transform.AddComponent<SuspicionMeter>();
         }
     }
 
@@ -45,32 +58,50 @@ public class EventSystem : MonoBehaviour {
     }
 
     public GameObject GetNextChunk() {
-        int SelectedChunk = 0;
-        if(toggleEvents && !eventActive) { //Check if next chunk will be event.
+        int SelectedChunk;
+        if(selectedSet != null && chunkIndex < chunkSetLength - 1) {
+            chunkIndex++;
+            if(debugToggle) {
+                Debug.Log("Spawning Chunk from set: "+selectedSet.chunks[chunkIndex].chunkName);
+            }
+            return selectedSet.chunks[chunkIndex].chunk;
+        } else if(toggleEvents && !eventActive) { //Check if next chunk will be event.
             eventProbabilty = Mathf.Lerp(baseEventProbabilty, 1.0f, waitTime);
             if(Random.value < eventProbabilty) {
                 eventProbabilty = 0.0f;
                 toggleEvents = false;
-                //eventActive = true;
+                eventActive = true;
                 EventDelayTimer(eventDelay);
-                SelectedChunk = GetRandonChunk(eventChunkWeights);
+                SelectedChunk = GetRandonChunk(eventSetWeights);
+                selectedSet = eventSetArray[SelectedChunk];
+                chunkIndex = 0;
+                chunkSetLength = selectedSet.chunks.Length;
                 if(debugToggle) {
-                    Debug.Log("Spawning Chunk: "+eventChunkArray[SelectedChunk].ChunkName);
+                    Debug.Log("New Chunk Set: "+selectedSet.chunkSetName);
+                    Debug.Log("Spawning Chunk from set: "+selectedSet.chunks[0].chunkName);
                 }
-                return eventChunkArray[SelectedChunk].Chunk; //EVENT chunk
+                return selectedSet.chunks[chunkIndex].chunk; //EVENT chunk
             } else {
-                SelectedChunk = GetRandonChunk(baseChunkWeights);
+                SelectedChunk = GetRandonChunk(baseSetWeights);
+                selectedSet = baseSetArray[SelectedChunk];
+                chunkIndex = 0;
+                chunkSetLength = selectedSet.chunks.Length;
                 if(debugToggle) {
-                    Debug.Log("Spawning Chunk: "+baseChunkArray[SelectedChunk].ChunkName);
+                    Debug.Log("New Chunk Set: "+selectedSet.chunkSetName);
+                    Debug.Log("Spawning Chunk from set: "+selectedSet.chunks[0].chunkName);
                 }
-                return baseChunkArray[SelectedChunk].Chunk; //BASE chunk
+                return selectedSet.chunks[chunkIndex].chunk; //BASE chunk
             }
         } else {
-            SelectedChunk = GetRandonChunk(baseChunkWeights);
+            SelectedChunk = GetRandonChunk(baseSetWeights);
+            selectedSet = baseSetArray[SelectedChunk];
+            chunkIndex = 0;
+            chunkSetLength = selectedSet.chunks.Length;
             if(debugToggle) {
-                Debug.Log("Spawning Chunk: "+baseChunkArray[SelectedChunk].ChunkName);
+                Debug.Log("New Chunk Set: "+selectedSet.chunkSetName);
+                Debug.Log("Spawning Chunk from set: "+selectedSet.chunks[0].chunkName);
             }
-            return baseChunkArray[SelectedChunk].Chunk; //BASE chunk
+            return selectedSet.chunks[chunkIndex].chunk; //BASE chunk
         }
     }
 
@@ -80,7 +111,7 @@ public class EventSystem : MonoBehaviour {
         toggleEvents = true;
     }
 
-    private int GetRandonChunk(float[] weights) { //Picks a random chunk, based on each chunks provided probabilty. Can be adjusted in the future, to use Chunk Arrays in Chunk Data, and work through them if we wanted biomes, multichunk events etc.
+    private int GetRandonChunk(float[] weights) {
         float totalWeight = 0.0f;
         for(int X = 0; X < weights.Length; X++) {
             totalWeight += weights[X];
@@ -104,9 +135,13 @@ public class EventSystem : MonoBehaviour {
         waitTime = Mathf.Clamp01(eventWaitTime / maxEventWaitTime);
     }
     
-    public void EventOver() { //Currently not used. Call once event is complete, to allow for spawning more events.
-        eventActive = false;
-        EventDelayTimer(eventDelay);
+    public static void EventOver(bool pass, float suspicion) { //Will improve at some point but it works.
+        Debug.Log("Event Over!");
+        eventSystem.eventActive = false;
+        eventSystem.EventDelayTimer(eventSystem.eventDelay);
+        if(!pass) {
+            eventSystem.susMeter.IncreaseSuspicion(suspicion);
+        }
     }
 
     private void LogDebug() {
@@ -120,4 +155,9 @@ public class EventSystem : MonoBehaviour {
             }
         }
     }
+
+    public string ActiveEvent() {
+        return selectedSet.chunkSetName;
+    }
+    
 }
