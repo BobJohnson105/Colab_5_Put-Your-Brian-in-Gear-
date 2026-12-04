@@ -316,7 +316,6 @@ MonoBehaviour:
   brainManager: {fileID: 5790102089326703289}
   currentInputReciever: {fileID: 0}
   playerNumber: 0
-  brainPoint: {fileID: 379922659}
   depthChoiceValue: 0
   grabValue: 0
   possessValue: 0
@@ -2469,7 +2468,6 @@ MonoBehaviour:
   brainManager: {fileID: 5790102089326703289}
   currentInputReciever: {fileID: 0}
   playerNumber: 0
-  brainPoint: {fileID: 379922659}
   depthChoiceValue: 0
   grabValue: 0
   possessValue: 0
