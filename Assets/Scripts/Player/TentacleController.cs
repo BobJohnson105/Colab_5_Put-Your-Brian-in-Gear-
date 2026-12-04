@@ -40,7 +40,7 @@ public class TentacleController : MonoBehaviour
     {
         RaycastHit hit;
 
-        if (Physics.Raycast(tentacleEndTransform.position, -transform.up, out hit, 50))
+        if (Physics.Raycast(tentacleEndTransform.position, -transform.forward, out hit, 50))
         {
             Debug.Log(hit.collider.gameObject);
 
@@ -52,6 +52,20 @@ public class TentacleController : MonoBehaviour
                 currentInputReciever = brainSection.partReciever;
 
                 isLatched = !isLatched;
+
+                Rigidbody rb = GetComponent<Rigidbody>();
+
+                rb.isKinematic = !GetComponent<Rigidbody>().isKinematic;
+
+                if (rb.constraints == RigidbodyConstraints.None)
+                {
+                    rb.constraints = RigidbodyConstraints.FreezeAll;
+                }
+                else
+                {
+                    rb.constraints = RigidbodyConstraints.None;
+                }
+                
 
                 Debug.Log(brainSection.partReciever);
             }
@@ -67,11 +81,12 @@ public class TentacleController : MonoBehaviour
         {
             if (depthChoiceValue == 1)
             {
-                extremityConstForce.force = new Vector3(xValue * 5, 0, zyValue * 5);
+                extremityConstForce.force = new Vector3(xValue * 10, 0, zyValue * 10);
             }
             else
             {
-                extremityConstForce.force = new Vector3(xValue * 5, zyValue * 5, 0);
+                //extremityConstForce.force = new Vector3(xValue * 5, zyValue * 5, 0);
+                extremityConstForce.force = new Vector3(xValue * 10, 0, zyValue * 10);
             }
         }
         else
