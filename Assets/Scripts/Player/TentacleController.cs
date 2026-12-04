@@ -13,6 +13,8 @@ public class TentacleController : MonoBehaviour
     public InputReceiver currentInputReciever;
     public int playerNumber;
 
+    public Transform brainPoint;
+
     private float xValue;
     private float zyValue;
     public float depthChoiceValue;
@@ -57,13 +59,15 @@ public class TentacleController : MonoBehaviour
 
                 rb.isKinematic = !GetComponent<Rigidbody>().isKinematic;
 
-                if (rb.constraints == RigidbodyConstraints.None)
+                if (rb.constraints != RigidbodyConstraints.FreezeAll)
                 {
                     rb.constraints = RigidbodyConstraints.FreezeAll;
+                    rb.linearDamping = 10000;
                 }
                 else
                 {
-                    rb.constraints = RigidbodyConstraints.None;
+                    rb.constraints = RigidbodyConstraints.FreezeRotationY;
+                    rb.linearDamping = 1;
                 }
                 
 
@@ -85,15 +89,15 @@ public class TentacleController : MonoBehaviour
             }
             else
             {
-                //extremityConstForce.force = new Vector3(xValue * 5, zyValue * 5, 0);
-                extremityConstForce.force = new Vector3(xValue * 10, 0, zyValue * 10);
+                extremityConstForce.force = new Vector3(xValue * 10, zyValue * 10, 0);
             }
         }
         else
         {
             currentInputReciever.ReadInputValues(xValue, zyValue, depthChoiceValue, grabValue);
         }
-        
+
+      
 
         if (possessValue == 1 && canLatch)
         {
