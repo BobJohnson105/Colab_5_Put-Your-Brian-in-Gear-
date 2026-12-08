@@ -8,9 +8,9 @@ public class CarRadio : MonoBehaviour
 
     [Header("Random behaviour")]
     public bool randomPowerOn = true;
-    public Vector2 powerOnDelay = new Vector2(20f, 60f);        // min/max seconds while off
+    public Vector2 powerOnDelay = new Vector2(5f, 60f);        // min/max seconds while off
     public bool randomStationChange = true;
-    public Vector2 stationChangeDelay = new Vector2(10f, 30f);  // min/max seconds while on
+    public Vector2 stationChangeDelay = new Vector2(5f, 30f);  // min/max seconds while on
 
     [Header("Status (read only)")]
     public bool isOn;
@@ -49,8 +49,6 @@ public class CarRadio : MonoBehaviour
         ResetTimer();
     }
 
-    // ---------- Hook these up to your buttons ----------
-
     public void TogglePower()
     {
         if (isOn) PowerOff();
@@ -88,8 +86,6 @@ public class CarRadio : MonoBehaviour
         ResetTimer();
     }
 
-    // ---------- Internals ----------
-
     void RandomStation()
     {
         if (stations.Length < 2) return;
@@ -117,7 +113,6 @@ public class CarRadio : MonoBehaviour
         source.loop = true;
         source.Play();
 
-        // Start part way through so it feels like the station was already playing
         source.time = Random.Range(0f, clip.length * 0.9f);
 
         Debug.Log($"[{name}] Station {index + 1}/{stations.Length}: {clip.name}", this);
