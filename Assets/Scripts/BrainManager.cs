@@ -13,6 +13,11 @@ public class BrainManager : MonoBehaviour
     public LimbPlaneMovement leftLeg;
     public LimbPlaneMovement rightLeg;
 
+    public BrainIcon armLIcon;
+    public BrainIcon armRIcon;
+    public BrainIcon speechIcon;
+    public BrainIcon legIcon;
+
     [SerializeField] private int limbsSelected;
 
 
@@ -29,6 +34,8 @@ public class BrainManager : MonoBehaviour
 
                 leftArm.isPossessed = !leftArm.isPossessed;
 
+                armLIcon.ToggleIconSelected();
+
                 break;
 
             case "Right Arm":
@@ -37,6 +44,8 @@ public class BrainManager : MonoBehaviour
 
                 rightArm.isPossessed = !rightArm.isPossessed;
 
+                armRIcon.ToggleIconSelected();
+
                 break;
 
             case "Right Leg":
@@ -44,13 +53,16 @@ public class BrainManager : MonoBehaviour
                 isSelected = rightLegSelected;
 
                 rightLeg.isPossessed = !rightLeg.isPossessed;
+
+                legIcon.ToggleIconSelected();
+
                 break;
 
             case "Speech":
                 speechSelected = !speechSelected;
                 isSelected = speechSelected;
 
-
+                speechIcon.ToggleIconSelected();
                 break;
 
             default:
