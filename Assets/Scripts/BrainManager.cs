@@ -18,6 +18,8 @@ public class BrainManager : MonoBehaviour
     public BrainIcon speechIcon;
     public BrainIcon legIcon;
 
+    public bool debugMode;
+
     [SerializeField] private int limbsSelected;
 
 
