@@ -22,7 +22,7 @@ public class DialogueInstantiator : MonoBehaviour
         if (eventsManager == null)
             eventsManager = FindFirstObjectByType<EventsManager>();
 
-        //SpawnAllOptions();
+        SpawnAllOptions();
     }
 
     public void SpawnAllOptions()
@@ -45,7 +45,7 @@ public class DialogueInstantiator : MonoBehaviour
         int index = 0;
         foreach (WordData data in dataToSpawn)
         {
-            Debug.Log($"Spawning {index + 1}/{dataToSpawn.Length}: {data.name}");
+            //Debug.Log($"Spawning {index + 1}/{dataToSpawn.Length}: {data.name}");
             InstantiateDialogueOption(data);
             index++;
         }
@@ -53,7 +53,7 @@ public class DialogueInstantiator : MonoBehaviour
 
     public void InstantiateDialogueOption(WordData data)
     {
-        Debug.Log("Instantiate");
+        //Debug.Log("Instantiate");
         
         GameObject newOption = Instantiate(dialogueOptionPrefab,GetRandomWorldPosition(),transform.rotation,transform);
 

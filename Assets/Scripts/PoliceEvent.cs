@@ -1,4 +1,6 @@
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PoliceEvent : MonoBehaviour
 {
@@ -23,22 +25,22 @@ public class PoliceEvent : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       if(inStopArea && !dialogueTriggered)
-       {
-            timer += Time.deltaTime;
+       //if(inStopArea && !dialogueTriggered)
+       //{
+       //     timer += Time.deltaTime;
 
-        if (timer >= timeToStop)
-        {
-          timer = 0;
-          dialogueInstantiatorScript.SpawnAllOptions();
-          dialogueTriggered = true;
-        }
+       // if (timer >= timeToStop)
+       // {
+       //   timer = 0;
+       //   dialogueInstantiatorScript.SpawnAllOptions();
+       //   dialogueTriggered = true;
+       // }
 
-       }
-       else
-        {
-            timer = 0;
-        }
+       //}
+       //else
+       // {
+       //     timer = 0;
+       // }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -46,35 +48,25 @@ public class PoliceEvent : MonoBehaviour
 
         if (other.CompareTag("StopArea"))
         {
-            Debug.Log("Entered Stop Area");
-
-            dialogueInstantiatorScript = FindAnyObjectByType<DialogueInstantiator>();
-            suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
-            dialogueDisplayManagerScript = FindAnyObjectByType<DialogueDisplayManager>();
-
-            dialogueDisplayManagerScript.ShowUI();
-
-            inStopArea = true;
-
-
+            SceneManager.LoadScene("FloatingObjects");
+            Debug.Log("Collision_StopArea");
         }
-
 
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("StopArea"))
-        {
-            Debug.Log("Exited Stop Area");
-            inStopArea = false;
+        //if (other.CompareTag("StopArea"))
+        //{
+        //    Debug.Log("Exited Stop Area");
+        //    inStopArea = false;
 
-            if (!dialogueTriggered && suspicionMeterScript != null)
-            {
-                Debug.Log("Failed");
-                suspicionMeterScript.IncreaseSuspicion(10);
-            }
-        }
+        //    if (!dialogueTriggered && suspicionMeterScript != null)
+        //    {
+        //        Debug.Log("Failed");
+        //        suspicionMeterScript.IncreaseSuspicion(10);
+        //    }
+        //}
     }
 
 }

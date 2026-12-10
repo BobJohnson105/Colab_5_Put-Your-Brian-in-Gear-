@@ -15,4 +15,4 @@ MonoBehaviour:
   chunkSetName: Police Set
   chunks:
   - {fileID: 11400000, guid: c8be943e1ce404d41b2093055d2ff5ee, type: 2}
-  chunkSetProbability: 1
+  chunkSetProbability: 0.47

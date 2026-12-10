@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DialogueDisplayManager : MonoBehaviour
 {
@@ -17,11 +18,11 @@ public class DialogueDisplayManager : MonoBehaviour
 
     void Start()
     {
-        speechText_1.gameObject.SetActive(false);
-        speechText_2.gameObject.SetActive(false);
-        speechText_3.gameObject.SetActive(false);
-        speechText_4.gameObject.SetActive(false);
-        speechText_5.gameObject.SetActive(false);
+        //speechText_1.gameObject.SetActive(false);
+        //speechText_2.gameObject.SetActive(false);
+        //speechText_3.gameObject.SetActive(false);
+        //speechText_4.gameObject.SetActive(false);
+        //speechText_5.gameObject.SetActive(false);
 
         currentWordNumber = 0;
 
@@ -101,5 +102,7 @@ public class DialogueDisplayManager : MonoBehaviour
        speechText_3 = null;
        speechText_4 = null;
        speechText_5 = null;
+
+        SceneManager.LoadScene("TentacleMain");
     }
 }

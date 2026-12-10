@@ -8,6 +8,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/TentacleMain.unity
+    guid: 19a0df7dd23089e4097879f5e4efc16c
+  - enabled: 1
+    path: Assets/Scenes/PoliceEventTesting.unity
+    guid: 2361cd850adfad248bd47e00d7a97da5
+  - enabled: 1
+    path: Assets/Scenes/FloatingObjects.unity
+    guid: daa1064b1a9ea1245a29038fc25a4e39
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

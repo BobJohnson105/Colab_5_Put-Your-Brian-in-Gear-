@@ -65,7 +65,7 @@ public class GrabController : MonoBehaviour
 
                 if (col.GetComponent<DialogueOptionScript>())
                 {
-                    col.GetComponent<DialogueOptionScript>().Grabbed();
+                   // col.GetComponent<DialogueOptionScript>().Grabbed();
                 }
 
             }

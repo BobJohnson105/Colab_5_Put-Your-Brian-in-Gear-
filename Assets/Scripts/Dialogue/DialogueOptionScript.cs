@@ -37,6 +37,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        Debug.Log("Clicked");
         tenticleSystem.Play();
         Destroy(optionBox);
         StartCoroutine("DestroyObject");
