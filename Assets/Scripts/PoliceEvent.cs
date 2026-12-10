@@ -8,7 +8,7 @@ public class PoliceEvent : MonoBehaviour
     private bool dialogueTriggered;
 
     private float timer;
-    [SerializeField] float timeToStop = 3f;
+    [SerializeField] float timeToStop = 0f;
 
     private DialogueInstantiator dialogueInstantiatorScript;
     private DialogueDisplayManager dialogueDisplayManagerScript;
@@ -27,7 +27,7 @@ public class PoliceEvent : MonoBehaviour
        {
             timer += Time.deltaTime;
 
-            if (timer >= timeToStop)
+        if (timer >= timeToStop)
         {
           timer = 0;
           dialogueInstantiatorScript.SpawnAllOptions();
