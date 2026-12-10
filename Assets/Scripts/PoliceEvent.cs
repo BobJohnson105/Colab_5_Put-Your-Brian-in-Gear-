@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PoliceEvent : MonoBehaviour
 {
-    [SerializeField] BoxCollider StopArea;
+    //[SerializeField] BoxCollider StopArea;
 
     private bool inStopArea;
     private bool dialogueTriggered;
@@ -11,6 +11,7 @@ public class PoliceEvent : MonoBehaviour
     [SerializeField] float timeToStop = 3f;
 
     private DialogueInstantiator dialogueInstantiatorScript;
+    private DialogueDisplayManager dialogueDisplayManagerScript;
     private SuspicionMeter suspicionMeterScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,9 +25,9 @@ public class PoliceEvent : MonoBehaviour
     {
        if(inStopArea && !dialogueTriggered)
        {
-            timer = +Time.deltaTime;
+            timer += Time.deltaTime;
 
-        if (timer >= timeToStop)
+            if (timer >= timeToStop)
         {
           timer = 0;
           dialogueInstantiatorScript.SpawnAllOptions();
@@ -40,14 +41,18 @@ public class PoliceEvent : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.collider == StopArea)
+
+        if (other.CompareTag("StopArea"))
         {
             Debug.Log("Entered Stop Area");
 
             dialogueInstantiatorScript = FindAnyObjectByType<DialogueInstantiator>();
             suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
+            dialogueDisplayManagerScript = FindAnyObjectByType<DialogueDisplayManager>();
+
+            dialogueDisplayManagerScript.ShowUI();
 
             inStopArea = true;
 
@@ -57,13 +62,19 @@ public class PoliceEvent : MonoBehaviour
 
     }
 
-    private void OnCollisionExit(Collision collision)
+    private void OnTriggerExit(Collider other)
     {
-        Debug.Log("Failed");
+        if (other.CompareTag("StopArea"))
+        {
+            Debug.Log("Exited Stop Area");
+            inStopArea = false;
 
-        inStopArea = false;
-
-        suspicionMeterScript.IncreaseSuspicion(10);
+            if (!dialogueTriggered && suspicionMeterScript != null)
+            {
+                Debug.Log("Failed");
+                suspicionMeterScript.IncreaseSuspicion(10);
+            }
+        }
     }
-    
+
 }

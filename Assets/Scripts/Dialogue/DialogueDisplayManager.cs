@@ -17,6 +17,12 @@ public class DialogueDisplayManager : MonoBehaviour
 
     void Start()
     {
+        speechText_1.gameObject.SetActive(false);
+        speechText_2.gameObject.SetActive(false);
+        speechText_3.gameObject.SetActive(false);
+        speechText_4.gameObject.SetActive(false);
+        speechText_5.gameObject.SetActive(false);
+
         currentWordNumber = 0;
 
         suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
@@ -70,6 +76,15 @@ public class DialogueDisplayManager : MonoBehaviour
            currentEditingText.color = new Color32(186, 81, 58, 255);
             suspicionMeterScript.IncreaseSuspicion(5);
         }
+    }
+
+    public void ShowUI()
+    {
+        speechText_1.gameObject.SetActive(true);
+        speechText_2.gameObject.SetActive(true);
+        speechText_3.gameObject.SetActive(true);
+        speechText_4.gameObject.SetActive(true);
+        speechText_5.gameObject.SetActive(true);
     }
 
     public void FinishDialogueActivity()
