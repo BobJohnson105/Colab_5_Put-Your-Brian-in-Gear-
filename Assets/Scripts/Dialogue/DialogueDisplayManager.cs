@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DialogueDisplayManager : MonoBehaviour
 {
@@ -13,9 +14,19 @@ public class DialogueDisplayManager : MonoBehaviour
 
     private TextMeshProUGUI currentEditingText;
 
+    private SuspicionMeter suspicionMeterScript;
+
     void Start()
     {
+        //speechText_1.gameObject.SetActive(false);
+        //speechText_2.gameObject.SetActive(false);
+        //speechText_3.gameObject.SetActive(false);
+        //speechText_4.gameObject.SetActive(false);
+        //speechText_5.gameObject.SetActive(false);
+
         currentWordNumber = 0;
+
+        suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
     }
 
    public void UpdateSpeechText(string newText)
@@ -43,6 +54,7 @@ public class DialogueDisplayManager : MonoBehaviour
             case 5:
                 speechText_5.text = newText;
                 currentEditingText = speechText_5;
+                FinishDialogueActivity();
                 break;
 
         } 
@@ -63,6 +75,34 @@ public class DialogueDisplayManager : MonoBehaviour
         {
             Debug.Log("Incorrect Word");
            currentEditingText.color = new Color32(186, 81, 58, 255);
+            suspicionMeterScript.IncreaseSuspicion(5);
         }
+    }
+
+    public void ShowUI()
+    {
+        speechText_1.gameObject.SetActive(true);
+        speechText_2.gameObject.SetActive(true);
+        speechText_3.gameObject.SetActive(true);
+        speechText_4.gameObject.SetActive(true);
+        speechText_5.gameObject.SetActive(true);
+    }
+
+    public void FinishDialogueActivity()
+    {
+        DialogueOptionScript[] allDialogueOptions = FindObjectsOfType<DialogueOptionScript>();
+
+        foreach(DialogueOptionScript option in allDialogueOptions)
+        {
+            option.DestroyObject();
+        }
+
+       speechText_1 = null;
+       speechText_2 = null;
+       speechText_3 = null;
+       speechText_4 = null;
+       speechText_5 = null;
+
+        SceneManager.LoadScene("TentacleMain");
     }
 }

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Trigger
   - Obstacle
+  - StopArea
   layers:
   - Default
   - TransparentFX

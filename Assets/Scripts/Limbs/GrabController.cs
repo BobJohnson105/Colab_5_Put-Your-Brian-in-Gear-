@@ -63,6 +63,11 @@ public class GrabController : MonoBehaviour
 
                 Debug.Log("TryHold"); 
 
+                if (col.GetComponent<DialogueOptionScript>())
+                {
+                   // col.GetComponent<DialogueOptionScript>().Grabbed();
+                }
+
             }
             else if (col.GetComponent<GrabObject>())
             {
@@ -84,6 +89,7 @@ public class GrabController : MonoBehaviour
 
                 Debug.Log("GrabObject");
             }
+            
         }
     }
 

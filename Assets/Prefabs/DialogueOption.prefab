@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 3489337610791208677}
   - component: {fileID: 6990688974648775745}
   - component: {fileID: 6478023323289768916}
-  - component: {fileID: 8294606381287594563}
+  - component: {fileID: 2979078049555071649}
   m_Layer: 0
   m_Name: DialogueOption
   m_TagString: Untagged
@@ -121,7 +121,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2.915, y: 4.545, z: 0.262}
-  m_LocalScale: {x: 1.870077, y: 0.326514, z: 0.6524138}
+  m_LocalScale: {x: 1, y: 0.19671, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1823211728981968614}
@@ -192,7 +192,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8294606381287594563
+--- !u!114 &2979078049555071649
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

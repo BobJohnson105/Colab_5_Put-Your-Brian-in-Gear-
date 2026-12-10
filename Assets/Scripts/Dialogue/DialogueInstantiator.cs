@@ -26,8 +26,7 @@ public class DialogueInstantiator : MonoBehaviour
     }
 
     public void SpawnAllOptions()
-    {
-        
+    { 
 
         WordData[] dataToSpawn = null;
 
@@ -46,7 +45,7 @@ public class DialogueInstantiator : MonoBehaviour
         int index = 0;
         foreach (WordData data in dataToSpawn)
         {
-            Debug.Log($"Spawning {index + 1}/{dataToSpawn.Length}: {data.name}");
+            //Debug.Log($"Spawning {index + 1}/{dataToSpawn.Length}: {data.name}");
             InstantiateDialogueOption(data);
             index++;
         }
@@ -54,7 +53,7 @@ public class DialogueInstantiator : MonoBehaviour
 
     public void InstantiateDialogueOption(WordData data)
     {
-        Debug.Log("Instantiate");
+        //Debug.Log("Instantiate");
         
         GameObject newOption = Instantiate(dialogueOptionPrefab,GetRandomWorldPosition(),transform.rotation,transform);
 
@@ -70,21 +69,21 @@ public class DialogueInstantiator : MonoBehaviour
     {
         Vector3 half = spawnSize * 0.5f;
 
-        Vector3 localPoint = spawnCenter + new Vector3(
+        Vector3 localPoint = spawnCenter + new Vector3
+        (
             UnityEngine.Random.Range(-half.x, half.x),
             UnityEngine.Random.Range(-half.y, half.y),
             UnityEngine.Random.Range(-half.z, half.z)
         );
 
-        //Converts to world space
         return transform.TransformPoint(localPoint);
     }
 
-    //Spawn Box debug visuals
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
         Gizmos.matrix = transform.localToWorldMatrix;
         Gizmos.DrawWireCube(spawnCenter, spawnSize);
     }
+
 }
