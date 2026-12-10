@@ -52,16 +52,19 @@
             "m_Id": "64fafc2bb00f4763a14a90462b5a0104"
         },
         {
-            "m_Id": "3e7787b3430446eab352a3242c306f5c"
-        },
-        {
-            "m_Id": "2bfacb52ace04d5198f1b638ee8bdec6"
-        },
-        {
             "m_Id": "ad20597d56d5423e85a6bb7f81ca49a2"
         },
         {
             "m_Id": "ad5b79f3ff924c24acc0888865246cc1"
+        },
+        {
+            "m_Id": "5ac8ba7f32304ec9800ec452a2739dd1"
+        },
+        {
+            "m_Id": "398810e48fc445f69af94d5a2c7a1f54"
+        },
+        {
+            "m_Id": "41ca93deab9a4b63b44458b015b2dce8"
         }
     ],
     "m_GroupDatas": [],
@@ -84,7 +87,7 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "2bfacb52ace04d5198f1b638ee8bdec6"
+                    "m_Id": "398810e48fc445f69af94d5a2c7a1f54"
                 },
                 "m_SlotId": 1
             },
@@ -98,13 +101,13 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "3e7787b3430446eab352a3242c306f5c"
+                    "m_Id": "41ca93deab9a4b63b44458b015b2dce8"
                 },
-                "m_SlotId": 2
+                "m_SlotId": 1
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "2bfacb52ace04d5198f1b638ee8bdec6"
+                    "m_Id": "c984ba571a094c378062363a4bfb358d"
                 },
                 "m_SlotId": 0
             }
@@ -121,6 +124,20 @@
                     "m_Id": "ee2f50cc7ec54dffa787a95cbb84dca8"
                 },
                 "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "5ac8ba7f32304ec9800ec452a2739dd1"
+                },
+                "m_SlotId": 1
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "d1b3b41794be4113be444817c3d98395"
+                },
+                "m_SlotId": 1
             }
         },
         {
@@ -174,9 +191,9 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "3e7787b3430446eab352a3242c306f5c"
+                    "m_Id": "398810e48fc445f69af94d5a2c7a1f54"
                 },
-                "m_SlotId": 1
+                "m_SlotId": 0
             }
         },
         {
@@ -188,7 +205,7 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "c984ba571a094c378062363a4bfb358d"
+                    "m_Id": "41ca93deab9a4b63b44458b015b2dce8"
                 },
                 "m_SlotId": 0
             }
@@ -230,23 +247,9 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "4a14592fb934487187a5cb88a170f820"
+                    "m_Id": "5ac8ba7f32304ec9800ec452a2739dd1"
                 },
                 "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "d5b2cb25c4e348dbbb8dc95953bbda82"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "d1b3b41794be4113be444817c3d98395"
-                },
-                "m_SlotId": 1
             }
         },
         {
@@ -280,15 +283,15 @@
     ],
     "m_VertexContext": {
         "m_Position": {
-            "x": 1853.0001220703125,
-            "y": -182.0
+            "x": 2991.000244140625,
+            "y": -131.00003051757813
         },
         "m_Blocks": []
     },
     "m_FragmentContext": {
         "m_Position": {
-            "x": 2006.0001220703125,
-            "y": -46.0
+            "x": 2991.000244140625,
+            "y": -29.000003814697267
         },
         "m_Blocks": [
             {
@@ -362,10 +365,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -106.99996185302735,
-            "y": -580.9999389648438,
-            "width": 142.99996948242188,
-            "height": 34.0
+            "x": 1045.0001220703125,
+            "y": -353.0000305175781,
+            "width": 143.0,
+            "height": 34.000030517578128
         }
     },
     "m_Slots": [
@@ -418,6 +421,29 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "0cc0bea679134841b9f72361fb4da013",
+    "m_Id": 1,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "109a6a40103e4649a6cfc43b7be257de",
     "m_Id": 1,
@@ -445,6 +471,31 @@
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "1596064fd8474f3a9645749f5476af37",
+    "m_Id": 0,
+    "m_DisplayName": "In",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "In",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
+    "m_ObjectId": "16011dc2bc4a4b52bcf00d387f1fdd3b",
     "m_Id": 0,
     "m_DisplayName": "In",
     "m_SlotType": 0,
@@ -508,33 +559,31 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.FloorNode",
-    "m_ObjectId": "2bfacb52ace04d5198f1b638ee8bdec6",
+    "m_Type": "UnityEditor.ShaderGraph.RoundNode",
+    "m_ObjectId": "398810e48fc445f69af94d5a2c7a1f54",
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Floor",
+    "m_Name": "Round",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1208.0,
-            "y": -50.000030517578128,
-            "width": 208.0,
-            "height": 277.9999694824219
+            "x": 1914.0001220703125,
+            "y": -24.9999942779541,
+            "width": 207.9998779296875,
+            "height": 278.00006103515627
         }
     },
     "m_Slots": [
         {
-            "m_Id": "48f3d3770b7a4955839e484210a4bd47"
+            "m_Id": "16011dc2bc4a4b52bcf00d387f1fdd3b"
         },
         {
-            "m_Id": "4a4573ffb7af403c855ca6380812bf85"
+            "m_Id": "8deba36054c24af0ab03c6cc47761c58"
         }
     ],
-    "synonyms": [
-        "down"
-    ],
+    "synonyms": [],
     "m_Precision": 0,
     "m_PreviewExpanded": true,
     "m_DismissedVersion": 0,
@@ -562,44 +611,64 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.AddNode",
-    "m_ObjectId": "3e7787b3430446eab352a3242c306f5c",
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "3d3c87f32f8e417ea7e6bc56f4d903c6",
+    "m_Id": 1,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.ColorspaceConversionNode",
+    "m_ObjectId": "41ca93deab9a4b63b44458b015b2dce8",
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Add",
+    "m_Name": "Colorspace Conversion",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 903.9999389648438,
-            "y": -135.99998474121095,
-            "width": 208.00006103515626,
-            "height": 302.0
+            "x": 2412.999755859375,
+            "y": -37.00001525878906,
+            "width": 212.0,
+            "height": 313.99993896484377
         }
     },
     "m_Slots": [
         {
-            "m_Id": "cd5c5a7cd41a455aa1ece58d75fd076a"
+            "m_Id": "930ecb43bf3f4b3982a5de1cb880bbb5"
         },
         {
-            "m_Id": "b12575872a67454cb4565c030441e834"
-        },
-        {
-            "m_Id": "bbbce5e3595945f7a39d72d6e0d50952"
+            "m_Id": "0cc0bea679134841b9f72361fb4da013"
         }
     ],
-    "synonyms": [
-        "addition",
-        "sum",
-        "plus"
-    ],
+    "synonyms": [],
     "m_Precision": 0,
     "m_PreviewExpanded": true,
     "m_DismissedVersion": 0,
     "m_PreviewMode": 0,
     "m_CustomColors": {
         "m_SerializableColors": []
+    },
+    "m_Conversion": {
+        "from": 0,
+        "to": 1
     }
 }
 
@@ -621,31 +690,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "48f3d3770b7a4955839e484210a4bd47",
-    "m_Id": 0,
-    "m_DisplayName": "In",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "In",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DitherNode",
     "m_ObjectId": "4a14592fb934487187a5cb88a170f820",
     "m_Group": {
@@ -656,10 +700,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -571.9999389648438,
-            "y": -418.9999084472656,
-            "width": 207.99990844726563,
-            "height": 301.99993896484377
+            "x": 598.0001220703125,
+            "y": -278.0000305175781,
+            "width": 208.00006103515626,
+            "height": 302.00006103515627
         }
     },
     "m_Slots": [
@@ -695,31 +739,6 @@
     "m_SlotType": 0,
     "m_Hidden": false,
     "m_ShaderOutputName": "A",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "4a4573ffb7af403c855ca6380812bf85",
-    "m_Id": 1,
-    "m_DisplayName": "Out",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Out",
     "m_StageCapability": 3,
     "m_Value": {
         "x": 0.0,
@@ -800,6 +819,48 @@
     "m_DefaultValue": 1.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.SwizzleNode",
+    "m_ObjectId": "5ac8ba7f32304ec9800ec452a2739dd1",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Swizzle",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 366.0000305175781,
+            "y": -25.0000057220459,
+            "width": 207.99996948242188,
+            "height": 305.9999694824219
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "7833929639c24e20822a8321dfb1447d"
+        },
+        {
+            "m_Id": "3d3c87f32f8e417ea7e6bc56f4d903c6"
+        }
+    ],
+    "synonyms": [
+        "swap",
+        "reorder",
+        "component mask"
+    ],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "_maskInput": "xyz",
+    "convertedMask": "xyz"
 }
 
 {
@@ -887,10 +948,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 447.0,
-            "y": -137.00003051757813,
-            "width": 128.99993896484376,
-            "height": 34.000030517578128
+            "x": 1532.0001220703125,
+            "y": -161.00001525878907,
+            "width": 128.9998779296875,
+            "height": 34.00004577636719
         }
     },
     "m_Slots": [
@@ -918,6 +979,29 @@
 }
 
 {
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "7833929639c24e20822a8321dfb1447d",
+    "m_Id": 0,
+    "m_DisplayName": "In",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "In",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
     "m_SGVersion": 1,
     "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
     "m_ObjectId": "7d0c663d3a4d4cc6a1864448eb65a20c",
@@ -942,7 +1026,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 0.0,
+    "m_Value": 8.0,
     "m_FloatType": 2,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -1013,6 +1097,54 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
+    "m_ObjectId": "8deba36054c24af0ab03c6cc47761c58",
+    "m_Id": 1,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "930ecb43bf3f4b3982a5de1cb880bbb5",
+    "m_Id": 0,
+    "m_DisplayName": "In",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "In",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.UVNode",
     "m_ObjectId": "93e90acc768b48b5bb1f1aed683ce220",
     "m_Group": {
@@ -1023,9 +1155,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -809.9999389648438,
-            "y": -9.000014305114746,
-            "width": 208.0,
+            "x": -88.99999237060547,
+            "y": -25.0000057220459,
+            "width": 208.00001525878907,
             "height": 311.9999694824219
         }
     },
@@ -1061,9 +1193,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 584.0,
-            "y": -57.000022888183597,
-            "width": 207.99993896484376,
+            "x": 1679.0,
+            "y": -24.9999942779541,
+            "width": 208.000244140625,
             "height": 302.00006103515627
         }
     },
@@ -1165,10 +1297,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1516.9998779296875,
-            "y": -51.9999885559082,
-            "width": 208.0,
-            "height": 302.0
+            "x": 2167.000244140625,
+            "y": -24.9999942779541,
+            "width": 207.999755859375,
+            "height": 302.00006103515627
         }
     },
     "m_Slots": [
@@ -1207,10 +1339,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1364.9998779296875,
-            "y": 274.0000305175781,
+            "x": 2018.0,
+            "y": 306.0000915527344,
             "width": 129.0,
-            "height": 33.999969482421878
+            "height": 33.9998779296875
         }
     },
     "m_Slots": [
@@ -1229,31 +1361,6 @@
     "m_Property": {
         "m_Id": "7d0c663d3a4d4cc6a1864448eb65a20c"
     }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "b12575872a67454cb4565c030441e834",
-    "m_Id": 1,
-    "m_DisplayName": "B",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "B",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
 }
 
 {
@@ -1302,31 +1409,6 @@
         "e32": 0.0,
         "e33": 1.0
     }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "bbbce5e3595945f7a39d72d6e0d50952",
-    "m_Id": 2,
-    "m_DisplayName": "Out",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
 }
 
 {
@@ -1511,31 +1593,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "cd5c5a7cd41a455aa1ece58d75fd076a",
-    "m_Id": 0,
-    "m_DisplayName": "A",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "A",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "cf743b29fadb49f7b835953fc74b4347",
     "m_Id": 0,
@@ -1562,10 +1619,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 279.0,
-            "y": -31.99999237060547,
-            "width": 207.99993896484376,
-            "height": 302.0000305175781
+            "x": 1453.0001220703125,
+            "y": -24.9999942779541,
+            "width": 207.9998779296875,
+            "height": 302.00006103515627
         }
     },
     "m_Slots": [
@@ -1630,10 +1687,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -583.0,
-            "y": -9.99996566772461,
-            "width": 208.00003051757813,
-            "height": 312.0
+            "x": 131.9999542236328,
+            "y": -25.0000057220459,
+            "width": 208.0000762939453,
+            "height": 311.9999694824219
         }
     },
     "m_Slots": [
@@ -1818,10 +1875,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -254.00003051757813,
-            "y": -533.0000610351563,
-            "width": 208.00003051757813,
-            "height": 302.0000305175781
+            "x": 980.0,
+            "y": -278.0000305175781,
+            "width": 208.0001220703125,
+            "height": 302.00006103515627
         }
     },
     "m_Slots": [
@@ -1901,7 +1958,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 0.0,
+    "m_Value": 0.10000000149011612,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -1932,10 +1989,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 41.999961853027347,
-            "y": -424.99993896484377,
-            "width": 207.99993896484376,
-            "height": 301.99993896484377
+            "x": 1218.0001220703125,
+            "y": -278.0000305175781,
+            "width": 208.0,
+            "height": 302.00006103515627
         }
     },
     "m_Slots": [
