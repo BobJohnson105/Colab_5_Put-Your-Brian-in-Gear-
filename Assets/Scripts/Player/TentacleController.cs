@@ -22,6 +22,8 @@ public class TentacleController : MonoBehaviour
     public bool isLatched;
     public bool canLatch;
 
+    public float speed;
+
     private void Start()
     {
         
@@ -60,10 +62,14 @@ public class TentacleController : MonoBehaviour
                 if (rb.constraints == RigidbodyConstraints.None)
                 {
                     rb.constraints = RigidbodyConstraints.FreezeAll;
+                    rb.linearDamping = 100000;
+                    //rb.angularDamping = 100000;
                 }
                 else
                 {
-                    rb.constraints = RigidbodyConstraints.None;
+                    rb.constraints = RigidbodyConstraints.FreezeRotation;
+                    rb.linearDamping = 0;
+                    //rb.angularDamping = 0;
                 }
                 
 
@@ -81,12 +87,12 @@ public class TentacleController : MonoBehaviour
         {
             if (depthChoiceValue == 1)
             {
-                extremityConstForce.force = new Vector3(xValue * 10, 0, zyValue * 10);
+                extremityConstForce.force = new Vector3(xValue * speed, 0, zyValue * speed);
             }
             else
             {
                 //extremityConstForce.force = new Vector3(xValue * 5, zyValue * 5, 0);
-                extremityConstForce.force = new Vector3(xValue * 10, 0, zyValue * 10);
+                extremityConstForce.force = new Vector3(xValue * speed, 0, zyValue * speed);
             }
         }
         else
