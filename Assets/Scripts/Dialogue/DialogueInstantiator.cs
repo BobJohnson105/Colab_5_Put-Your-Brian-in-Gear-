@@ -22,12 +22,11 @@ public class DialogueInstantiator : MonoBehaviour
         if (eventsManager == null)
             eventsManager = FindFirstObjectByType<EventsManager>();
 
-        SpawnAllOptions();
+        //SpawnAllOptions();
     }
 
     public void SpawnAllOptions()
-    {
-        
+    { 
 
         WordData[] dataToSpawn = null;
 
@@ -70,21 +69,21 @@ public class DialogueInstantiator : MonoBehaviour
     {
         Vector3 half = spawnSize * 0.5f;
 
-        Vector3 localPoint = spawnCenter + new Vector3(
+        Vector3 localPoint = spawnCenter + new Vector3
+        (
             UnityEngine.Random.Range(-half.x, half.x),
             UnityEngine.Random.Range(-half.y, half.y),
             UnityEngine.Random.Range(-half.z, half.z)
         );
 
-        //Converts to world space
         return transform.TransformPoint(localPoint);
     }
 
-    //Spawn Box debug visuals
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
         Gizmos.matrix = transform.localToWorldMatrix;
         Gizmos.DrawWireCube(spawnCenter, spawnSize);
     }
+
 }

@@ -13,9 +13,13 @@ public class DialogueDisplayManager : MonoBehaviour
 
     private TextMeshProUGUI currentEditingText;
 
+    private SuspicionMeter suspicionMeterScript;
+
     void Start()
     {
         currentWordNumber = 0;
+
+        suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
     }
 
    public void UpdateSpeechText(string newText)
@@ -43,6 +47,7 @@ public class DialogueDisplayManager : MonoBehaviour
             case 5:
                 speechText_5.text = newText;
                 currentEditingText = speechText_5;
+                FinishDialogueActivity();
                 break;
 
         } 
@@ -63,6 +68,23 @@ public class DialogueDisplayManager : MonoBehaviour
         {
             Debug.Log("Incorrect Word");
            currentEditingText.color = new Color32(186, 81, 58, 255);
+            suspicionMeterScript.IncreaseSuspicion(5);
         }
+    }
+
+    public void FinishDialogueActivity()
+    {
+        DialogueOptionScript[] allDialogueOptions = FindObjectsOfType<DialogueOptionScript>();
+
+        foreach(DialogueOptionScript option in allDialogueOptions)
+        {
+            option.DestroyObject();
+        }
+
+       speechText_1 = null;
+       speechText_2 = null;
+       speechText_3 = null;
+       speechText_4 = null;
+       speechText_5 = null;
     }
 }

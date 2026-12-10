@@ -57,7 +57,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
         optionText.text = wordDataRef.assignedWord;
     }
 
-    private IEnumerator DestroyObject()
+    public IEnumerator DestroyObject()
     {
         yield return new WaitForSeconds(5);
         Destroy(gameObject);
