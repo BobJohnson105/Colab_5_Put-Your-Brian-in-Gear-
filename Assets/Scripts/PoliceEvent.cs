@@ -16,8 +16,7 @@ public class PoliceEvent : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        dialogueInstantiatorScript = FindAnyObjectByType<DialogueInstantiator>();
-        suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
+        
     }
 
     // Update is called once per frame
@@ -47,9 +46,13 @@ public class PoliceEvent : MonoBehaviour
         {
             Debug.Log("Entered Stop Area");
 
-            inStopArea = true;
-        }
+            dialogueInstantiatorScript = FindAnyObjectByType<DialogueInstantiator>();
+            suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
 
+            inStopArea = true;
+
+
+        }
 
 
     }

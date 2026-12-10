@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e2beaeb795fd1649a6d25045bb25098, type: 3}
   m_Name: Police Event Set
   m_EditorClassIdentifier: Assembly-CSharp::ChunkSet
-  chunkSetName: Test set
+  chunkSetName: Police Set
   chunks:
   - {fileID: 11400000, guid: c8be943e1ce404d41b2093055d2ff5ee, type: 2}
   chunkSetProbability: 1

@@ -18,4 +18,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a30f4b117abbdfc4389f960a86670890, type: 2}
   - {fileID: 11400000, guid: 0d7d2b0fa7ff1164ea604d9b1a422eb5, type: 2}
   - {fileID: 11400000, guid: a30f4b117abbdfc4389f960a86670890, type: 2}
-  chunkSetProbability: 0.161
+  chunkSetProbability: 0
