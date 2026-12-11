@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour {
         if(gameActive) {
             UpdateScore(Time.deltaTime);
         }
+        UIManager.NewUIEvent(1, "", score);
     }
     
     public static void GameOver() {
@@ -37,7 +38,7 @@ public class GameManager : MonoBehaviour {
     private IEnumerator GameOverUI() {
         MainUICanvas.transform.gameObject.SetActive(false);
         gameOverCanvas.transform.gameObject.SetActive(true);
-        UIManager.NewUIEvent(1, "", score);
+        UIManager.NewUIEvent(2, "", score);
         yield return new WaitForSeconds(gameOverDuration);
         SceneManager.LoadScene(sceneToLoad.name);
     }

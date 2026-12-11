@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.ShaderData;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -75,6 +76,14 @@ public class PlayerManager : MonoBehaviour
         Vector3 forward = transform.TransformDirection(Vector3.forward);
 
         howForwards = speed * Vector3.Dot(forward, Vector3.forward);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Obstacle"))
+        {
+            EventSystem.EventOver(false, 100f);
+        }
     }
 
 }
