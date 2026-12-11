@@ -5,6 +5,7 @@ public class SuspicionMeter : MonoBehaviour
     private float suspicion;
     [SerializeField] private float decayTimer;
     [SerializeField] private bool toggleDecay;
+    [SerializeField] private float maxSuspicion = 100;
     private bool timerToggle;
     private bool decayToggle;
     private float value;
@@ -26,6 +27,7 @@ public class SuspicionMeter : MonoBehaviour
         decayToggle = false;
         suspicion = Mathf.Clamp(suspicion + amount, 0.0f, 100.0f);
         UpdateUI();
+        CheckOver();
     }
 
     public void DecreaseSus(float amount) {
@@ -62,5 +64,11 @@ public class SuspicionMeter : MonoBehaviour
 
     public float GetSuspicion() {
         return suspicion;
+    }
+
+    private void CheckOver() {
+        if(suspicion >= maxSuspicion) {
+            GameManager.GameOver();
+        }
     }
 }

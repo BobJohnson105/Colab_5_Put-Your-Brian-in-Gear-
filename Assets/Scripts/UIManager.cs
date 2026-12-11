@@ -1,9 +1,9 @@
 using UnityEngine;
 using TMPro;
-using System;
 
 public class UIManager : MonoBehaviour {
-    public TMP_Text SusText;
+    public TMP_Text SuspicionText;
+    public TMP_Text scoreText;
     private static UIManager uiManager;
 
     void Start() {
@@ -15,13 +15,21 @@ public class UIManager : MonoBehaviour {
             case 0:
                 uiManager.UpdateSusText(floatValue);
             break;
+            case 1:
+                uiManager.UpdateScoreText(floatValue);
+            break;
             default:
                 Debug.LogError("Out of bounds UI Manager Event ID!");
             break;
         }
     }
 
-    public void UpdateSusText(float value) {
-        SusText.text = "Suspicion: "+value.ToString();
+    private void UpdateSusText(float value) {
+        SuspicionText.text = "Suspicion: "+value.ToString();
     }
+
+    private void UpdateScoreText(float value) {
+        scoreText.text = "Score: "+value.ToString();
+    }
+
 }
