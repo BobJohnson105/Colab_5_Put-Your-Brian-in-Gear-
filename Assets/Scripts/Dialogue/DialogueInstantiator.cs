@@ -12,15 +12,12 @@ public class DialogueInstantiator : MonoBehaviour
     private WordData[] policeWordData;
     private WordData[] hitchhikerWordData;
 
-    public EventsManager eventsManager;
+    public static EventType currentEvent;
 
     void Start()
     {
         policeWordData = Resources.LoadAll<WordData>("PoliceOptions");
-        hitchhikerWordData = Resources.LoadAll<WordData>("HitchikerOptions");
-
-        if (eventsManager == null)
-            eventsManager = FindFirstObjectByType<EventsManager>();
+        hitchhikerWordData = Resources.LoadAll<WordData>("HitchhikerOptions");
 
         SpawnAllOptions();
     }
@@ -33,9 +30,9 @@ public class DialogueInstantiator : MonoBehaviour
 
         Debug.Log("Spawn Options");
 
-        if (eventsManager.currentEvent == EventsManager.EventType.Police)
+        if (currentEvent == EventType.Police)
             dataToSpawn = policeWordData;
-        else if (eventsManager.currentEvent == EventsManager.EventType.Hitchhiker)
+        else if (currentEvent == EventType.Hitchhiker)
             dataToSpawn = hitchhikerWordData;
 
 
@@ -45,7 +42,6 @@ public class DialogueInstantiator : MonoBehaviour
         int index = 0;
         foreach (WordData data in dataToSpawn)
         {
-            //Debug.Log($"Spawning {index + 1}/{dataToSpawn.Length}: {data.name}");
             InstantiateDialogueOption(data);
             index++;
         }
@@ -53,7 +49,6 @@ public class DialogueInstantiator : MonoBehaviour
 
     public void InstantiateDialogueOption(WordData data)
     {
-        //Debug.Log("Instantiate");
         
         GameObject newOption = Instantiate(dialogueOptionPrefab,GetRandomWorldPosition(),transform.rotation,transform);
 

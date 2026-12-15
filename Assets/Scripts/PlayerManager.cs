@@ -29,6 +29,8 @@ public class PlayerManager : MonoBehaviour
     public SteeringWheel steeringWheel;
     public PedalController pedal;
 
+    public bool isPaused = false;
+
     private void Awake()
     {
         //Check there is only one static reference in the scene
@@ -50,6 +52,13 @@ public class PlayerManager : MonoBehaviour
 
     private void Update()
     {
+        if (isPaused)
+        {
+            speed = 0f;
+            howForwards = 0f;
+            return;
+        }
+
         //Debug.Log(pedal.pedalValue);
         speed = 10f + (maxSpeed * pedal.pedalValue);
         VectorDot();

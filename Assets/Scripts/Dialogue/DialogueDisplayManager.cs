@@ -6,6 +6,8 @@ public class DialogueDisplayManager : MonoBehaviour
 {
     public int currentWordNumber;
 
+    public static bool returningFromDialogue = false;
+
     public TextMeshProUGUI speechText_1;
     public TextMeshProUGUI speechText_2;
     public TextMeshProUGUI speechText_3;
@@ -15,6 +17,7 @@ public class DialogueDisplayManager : MonoBehaviour
     private TextMeshProUGUI currentEditingText;
 
     private SuspicionMeter suspicionMeterScript;
+    private EventSystem eventSystemScript;
 
     void Start()
     {
@@ -27,6 +30,7 @@ public class DialogueDisplayManager : MonoBehaviour
         currentWordNumber = 0;
 
         suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
+        
     }
 
    public void UpdateSpeechText(string newText)
@@ -103,6 +107,13 @@ public class DialogueDisplayManager : MonoBehaviour
        speechText_4 = null;
        speechText_5 = null;
 
-        SceneManager.LoadScene("TentacleMain");
+        returningFromDialogue = true;
+
+        if (PlayerManager.instance != null)
+        {
+            PlayerManager.instance.isPaused = false;
+        }
+
+        SceneManager.UnloadSceneAsync("FloatingObjects");
     }
 }

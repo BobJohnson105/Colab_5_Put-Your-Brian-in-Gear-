@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca3edf4e5af3259448279532e5015f27, type: 3}
-  m_Name: Hi
+  m_Name: Invasion
   m_EditorClassIdentifier: Assembly-CSharp::WordData
-  assignedWord: 
-  orderInSentance: 0
+  assignedWord: Invasion
+  orderInSentance: 2
   isHumanWord: 0

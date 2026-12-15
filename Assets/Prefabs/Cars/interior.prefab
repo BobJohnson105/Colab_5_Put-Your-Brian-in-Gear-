@@ -1,50 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &150740710901314555
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 163515885644017128}
-  - component: {fileID: 6383606592796064029}
-  m_Layer: 0
-  m_Name: EventsManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &163515885644017128
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 150740710901314555}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.988867, y: 3.68428, z: -3.2227285}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1864469500764723820}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6383606592796064029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 150740710901314555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0559796018e3626488dadc9e837274f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EventsManager
-  currentEvent: 0
 --- !u!1 &832351935678538803
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,7 +211,6 @@ Transform:
   m_Children:
   - {fileID: 7941119772524723095}
   - {fileID: 3996378384985459201}
-  - {fileID: 163515885644017128}
   - {fileID: 7877335609520579360}
   - {fileID: 781939390233438090}
   - {fileID: 6699622232274309393}
@@ -581,8 +535,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7941119772524723095}
   - component: {fileID: 5175455959911848242}
-  - component: {fileID: 1402037926022282730}
   - component: {fileID: 7990141311707613975}
+  - component: {fileID: 1703112058754623880}
   m_Layer: 0
   m_Name: PoliceStopDetector
   m_TagString: Untagged
@@ -626,19 +580,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1402037926022282730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3751915059624494547}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40b53186bf069cc4a8d699f7c0c6f2ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PoliceEvent
-  timeToStop: 3
 --- !u!54 &7990141311707613975
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -666,6 +607,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1703112058754623880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3751915059624494547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62180fd2bd5c3f6459f0b296c7be5d89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventDetector
 --- !u!1 &3972725908942711072
 GameObject:
   m_ObjectHideFlags: 0
@@ -1016,7 +969,6 @@ MonoBehaviour:
   dialogueOptionPrefab: {fileID: 2276402507703889085, guid: 0244706e11954e84b9fedd8e44847281, type: 3}
   spawnCenter: {x: 0.16, y: 4.26, z: 0}
   spawnSize: {x: 5.86, y: 2.97, z: 2.53}
-  eventsManager: {fileID: 6383606592796064029}
 --- !u!1 &5928584299035388261
 GameObject:
   m_ObjectHideFlags: 0
