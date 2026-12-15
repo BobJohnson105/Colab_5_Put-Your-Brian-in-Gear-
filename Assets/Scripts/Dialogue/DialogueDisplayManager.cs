@@ -21,16 +21,9 @@ public class DialogueDisplayManager : MonoBehaviour
 
     void Start()
     {
-        //speechText_1.gameObject.SetActive(false);
-        //speechText_2.gameObject.SetActive(false);
-        //speechText_3.gameObject.SetActive(false);
-        //speechText_4.gameObject.SetActive(false);
-        //speechText_5.gameObject.SetActive(false);
-
         currentWordNumber = 0;
 
-        suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>();
-        
+        suspicionMeterScript = FindAnyObjectByType<SuspicionMeter>(); 
     }
 
    public void UpdateSpeechText(string newText)
@@ -63,9 +56,7 @@ public class DialogueDisplayManager : MonoBehaviour
 
         } 
        
-
     }
-
 
     public void CheckIsRightWord(int orderInSentance, bool isHumanWord)
     {

@@ -5,7 +5,7 @@ public class DialogueInstantiator : MonoBehaviour
 {
     public GameObject dialogueOptionPrefab;
 
-    [Header("Spawn Area (relative to this object)")]
+    [Header("Spawn Area")]
     public Vector3 spawnCenter = Vector3.zero;
     public Vector3 spawnSize = new Vector3(4f, 2f, 0f); 
 
