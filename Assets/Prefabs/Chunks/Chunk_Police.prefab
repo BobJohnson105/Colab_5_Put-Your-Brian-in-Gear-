@@ -845,7 +845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f719781643c59d40b755614852164b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventTrigger
-  triggeredEvent: 1
+  triggeredEvent: 0
   trigger: {fileID: 8535206964720227943}
 --- !u!1001 &402063461649876547
 PrefabInstance:

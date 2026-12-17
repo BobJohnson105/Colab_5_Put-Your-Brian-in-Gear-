@@ -459,7 +459,7 @@ Transform:
   m_GameObject: {fileID: 136311724}
   serializedVersion: 2
   m_LocalRotation: {x: 0.50186825, y: 0.5081866, z: 0.4918059, w: 0.49799758}
-  m_LocalPosition: {x: -3.97, y: 23.36, z: 38.1}
+  m_LocalPosition: {x: -3.97, y: 23.01, z: 38.1}
   m_LocalScale: {x: 5.7235, y: 18.309475, z: 35.971977}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1450,13 +1450,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645617727}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0035989163, y: 0.0008351269, z: 0.22604182, w: 0.97411066}
-  m_LocalPosition: {x: 10.1, y: 17.44, z: 48.01}
-  m_LocalScale: {x: 5.7235, y: 33.901825, z: 35.971977}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.71, y: 17.44, z: 48.01}
+  m_LocalScale: {x: 5.7235, y: 33.901825, z: 50.01184}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -0.423, y: 0, z: 26.128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &896979237
 GameObject:
   m_ObjectHideFlags: 0
@@ -1756,13 +1756,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1011628401}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.68156844, z: -0, w: 0.7317544}
-  m_LocalPosition: {x: -5.2, y: 18.1, z: 48.3}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -5.2, y: 18.1, z: 47.57}
   m_LocalScale: {x: 5.7235, y: 18.309475, z: 35.971977}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 85.933, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &1015751147
 GameObject:
   m_ObjectHideFlags: 0
@@ -3125,7 +3125,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0559796018e3626488dadc9e837274f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventsManager
-  currentEvent: 0
 --- !u!4 &2053576068
 Transform:
   m_ObjectHideFlags: 0
@@ -3173,7 +3172,6 @@ MonoBehaviour:
   dialogueOptionPrefab: {fileID: 2276402507703889085, guid: 0244706e11954e84b9fedd8e44847281, type: 3}
   spawnCenter: {x: 0.16, y: 4.26, z: 0}
   spawnSize: {x: 5.86, y: 2.97, z: 2.53}
-  eventsManager: {fileID: 2053576067}
 --- !u!4 &2116163262
 Transform:
   m_ObjectHideFlags: 0
@@ -3183,8 +3181,8 @@ Transform:
   m_GameObject: {fileID: 2116163260}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.27, y: 3.12, z: 41}
-  m_LocalScale: {x: 3.149635, y: 3.149635, z: 3.149635}
+  m_LocalPosition: {x: 1.27, y: 6.69, z: 42.01}
+  m_LocalScale: {x: 2.5398657, y: 2.5932922, z: 3.149635}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

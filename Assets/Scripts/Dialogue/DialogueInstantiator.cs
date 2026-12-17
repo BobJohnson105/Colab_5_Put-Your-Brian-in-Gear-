@@ -57,6 +57,9 @@ public class DialogueInstantiator : MonoBehaviour
         {
             optionScript.wordDataRef = data;
             optionScript.UpdateDialogueOption();
+
+            optionScript.noiseTimerOn = true;
+            optionScript.activityTimerOn = true;
         }
     }
 
