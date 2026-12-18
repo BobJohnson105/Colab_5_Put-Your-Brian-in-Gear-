@@ -6,8 +6,11 @@ using System.Collections;
 public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPointerEnterHandler
 {
     public ParticleSystem tenticleSystem;
+    public Renderer optionBoxRenderer;
     public GameObject optionBox;
-    
+
+    public Material m_MainMaterial, m_Noise;
+
     private float launchForce = 0.2f;
     //private float tumbleForce = 0.1f;
 
@@ -21,25 +24,41 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
 
     private int currentWordNeededNumber;
 
+    //Timer variables
+    private float noiseTimer;
+    [SerializeField] float noiseTimerMax = 1f;
+    private float activityTimer;
+    private float activityTimerMax;
+
+    public bool noiseTimerOn;
+    public bool activityTimerOn;
+
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
 
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+
         PushBox();
 
         dialogueDisplayManagerScript = FindAnyObjectByType<DialogueDisplayManager>();
+
+        //noiseTimerOn = false;
+        //activityTimerOn = false;
+
+        //optionBoxRenderer.material = m_MainMaterial;
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         Debug.Log("Clicked");
-        tenticleSystem.Play();
         Destroy(optionBox);
+        tenticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         StartCoroutine("DestroyObject");
         dialogueDisplayManagerScript.UpdateSpeechText(wordDataRef.assignedWord);
         dialogueDisplayManagerScript.CheckIsRightWord(wordDataRef.orderInSentance, wordDataRef.isHumanWord);
@@ -47,7 +66,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        launchForce = 2f;
+        launchForce = 4f;
         //tumbleForce = 0.5f;
         PushBox();
     }
@@ -76,13 +95,41 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
             //Vector3 randomTorque = Random.insideUnitSphere * tumbleForce;
             //rb.AddTorque(randomTorque, ForceMode.Impulse);
         }
+    }
 
-        
+    void ActiviateNoise()
+    {
+        //tenticleSystem.gameobject.SetActive(true);
+        tenticleSystem.Play();
+        optionBoxRenderer.material = m_Noise;
+        StartCoroutine(HideNoise());
+    }
+
+    private IEnumerator HideNoise()
+    {
+        yield return new WaitForSeconds(2);
+        tenticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        optionBoxRenderer.material = m_MainMaterial;
+        noiseTimerOn = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (noiseTimerOn)
+        {
+            noiseTimer = noiseTimer + Time.deltaTime;
+
+            if (noiseTimer > noiseTimerMax && optionBox != null)
+            {
+                noiseTimer = 0f;
+                noiseTimerOn = false;
+                ActiviateNoise();
+            }
+            
+        }
+
     }
+
+
 }

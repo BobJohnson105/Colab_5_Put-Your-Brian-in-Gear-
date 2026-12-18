@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62fae831361d958429d0d2bb21457c32, type: 3}
   m_Name: Police Event Chunk
   m_EditorClassIdentifier: Assembly-CSharp::ChunkData
-  chunkName: Basic Chunk
+  chunkName: Police Chunk
   chunk: {fileID: 5706157967855717967, guid: fa07ba20686595842b3bad586db2174f, type: 3}
