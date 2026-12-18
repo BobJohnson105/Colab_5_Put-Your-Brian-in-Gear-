@@ -29,8 +29,11 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
     [SerializeField] float noiseTimerMax = 1f;
     private float activityTimer;
     private float activityTimerMax;
+    private float alphaValue;
 
     public bool noiseTimerOn;
+    public bool alphaIncreasingOn;
+    public bool alphaDecreasingOn;
     public bool activityTimerOn;
 
 
@@ -42,7 +45,9 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
 
     void Start()
     {
-
+        alphaIncreasingOn = false;
+        alphaDecreasingOn = false;
+        alphaValue = 0.2f;
 
         PushBox();
 
@@ -102,15 +107,28 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
         //tenticleSystem.gameobject.SetActive(true);
         tenticleSystem.Play();
         optionBoxRenderer.material = m_Noise;
+        alphaValue = 0.2f;
+        alphaIncreasingOn = true;
+        alphaDecreasingOn = false;
         StartCoroutine(HideNoise());
+        //alphaIncreasingOn = false;
+        //alphaDecreasingOn = true;
+        
     }
+
+
 
     private IEnumerator HideNoise()
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1f);
+        alphaIncreasingOn = false;
+        //alphaValue = 1f;
+        alphaDecreasingOn = true;
+        yield return new WaitForSeconds(1f);
         tenticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        optionBoxRenderer.material = m_MainMaterial;
+        //optionBoxRenderer.material = m_MainMaterial;
         noiseTimerOn = true;
+        alphaDecreasingOn = false;
     }
 
     // Update is called once per frame
@@ -127,6 +145,16 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
                 ActiviateNoise();
             }
             
+        }
+        if(alphaIncreasingOn && alphaValue >= 0.2f && alphaValue < 0.8f)
+        {
+            alphaValue = alphaValue + Time.deltaTime;
+            m_Noise.SetFloat("_alpha_transparency", alphaValue);
+        }
+        else if(alphaDecreasingOn && alphaValue >= 0.2f)
+        {
+            alphaValue = alphaValue - Time.deltaTime;
+            m_Noise.SetFloat("_alpha_transparency", alphaValue);
         }
 
     }

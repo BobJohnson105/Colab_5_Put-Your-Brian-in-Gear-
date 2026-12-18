@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ef40f0123c3312443a2435c4e6ed9436, type: 2}
+  - {fileID: 2100000, guid: 9c93dbbf18d63034b963bd0bea5a5786, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -150,6 +150,8 @@ MonoBehaviour:
   optionText: {fileID: 4678192688117262754}
   noiseTimerMax: 1
   noiseTimerOn: 0
+  alphaIncreasingOn: 0
+  alphaDecreasingOn: 0
   activityTimerOn: 0
 --- !u!54 &6990688974648775745
 Rigidbody:
@@ -5264,8 +5266,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
