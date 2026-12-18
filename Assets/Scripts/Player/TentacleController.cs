@@ -38,14 +38,16 @@ public class TentacleController : MonoBehaviour
 
     public void TryPossessBrainSection()
     {
-        RaycastHit hit;
+        //RaycastHit hit; Physics.Raycast(tentacleEndTransform.position, -transform.forward, out hit, 50)
 
-        if (Physics.Raycast(tentacleEndTransform.position, -transform.forward, out hit, 50))
+        Collider[] hit = Physics.OverlapSphere(tentacleEndTransform.position, 0.5f, 1 << 6);
+
+        if (hit != null)
         {
-            Debug.Log(hit.collider.gameObject);
+            Debug.Log(hit[0].gameObject);
 
            
-            if (hit.collider.TryGetComponent(out BrainSection brainSection))
+            if (hit[0].TryGetComponent(out BrainSection brainSection))
             {
                 brainManager.ToggleSelection(brainSection.brainPartName);
 
@@ -59,11 +61,14 @@ public class TentacleController : MonoBehaviour
 
                 if (rb.constraints == RigidbodyConstraints.None)
                 {
+                    extremityConstForce.force = Vector3.zero;
                     rb.constraints = RigidbodyConstraints.FreezeAll;
+                    rb.linearDamping = 999999;
                 }
                 else
                 {
                     rb.constraints = RigidbodyConstraints.None;
+                    rb.linearDamping = 1;
                 }
                 
 
@@ -111,6 +116,11 @@ public class TentacleController : MonoBehaviour
 
         canLatch = true;
     }
-            
-    
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawSphere(tentacleEndTransform.position, 0.5f);
+    }
+
+
 }
