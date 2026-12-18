@@ -1,9 +1,12 @@
 using System;
 using UnityEngine;
+using TMPro;
 
 public class DialogueInstantiator : MonoBehaviour
 {
     public GameObject dialogueOptionPrefab;
+
+    public TextMeshProUGUI correctSentanceText;
 
     [Header("Spawn Area")]
     public Vector3 spawnCenter = Vector3.zero;
@@ -31,9 +34,15 @@ public class DialogueInstantiator : MonoBehaviour
         Debug.Log("Spawn Options");
 
         if (currentEvent == EventType.Police)
+        {
             dataToSpawn = policeWordData;
+            correctSentanceText.text = ("Hi officer, Here's my ID");
+        }
         else if (currentEvent == EventType.Hitchhiker)
+        {
             dataToSpawn = hitchhikerWordData;
+            correctSentanceText.text = ("Sorry, Can't give you lift");
+        }
 
 
         if (dataToSpawn == null) return;
