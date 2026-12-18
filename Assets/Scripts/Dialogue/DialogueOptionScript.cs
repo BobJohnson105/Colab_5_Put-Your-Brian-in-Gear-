@@ -30,6 +30,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
     private float activityTimer;
     private float activityTimerMax;
     private float alphaValue;
+    private float minimumAlphaValue = 0.2f;
 
     public bool noiseTimerOn;
     public bool alphaIncreasingOn;
@@ -47,7 +48,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
     {
         alphaIncreasingOn = false;
         alphaDecreasingOn = false;
-        alphaValue = 0.2f;
+        alphaValue = minimumAlphaValue;
 
         PushBox();
 
@@ -107,7 +108,7 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
         //tenticleSystem.gameobject.SetActive(true);
         tenticleSystem.Play();
         optionBoxRenderer.material = m_Noise;
-        alphaValue = 0.2f;
+        alphaValue = minimumAlphaValue;
         alphaIncreasingOn = true;
         alphaDecreasingOn = false;
         StartCoroutine(HideNoise());
@@ -146,12 +147,12 @@ public class DialogueOptionScript : MonoBehaviour,  IPointerClickHandler, IPoint
             }
             
         }
-        if(alphaIncreasingOn && alphaValue >= 0.2f && alphaValue < 0.8f)
+        if(alphaIncreasingOn && alphaValue >= minimumAlphaValue && alphaValue < 0.8f)
         {
             alphaValue = alphaValue + Time.deltaTime;
             m_Noise.SetFloat("_alpha_transparency", alphaValue);
         }
-        else if(alphaDecreasingOn && alphaValue >= 0.2f)
+        else if(alphaDecreasingOn && alphaValue >= minimumAlphaValue)
         {
             alphaValue = alphaValue - Time.deltaTime;
             m_Noise.SetFloat("_alpha_transparency", alphaValue);

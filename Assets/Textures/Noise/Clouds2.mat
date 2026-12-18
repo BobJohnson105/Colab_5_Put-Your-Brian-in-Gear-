@@ -58,7 +58,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 50
     - _Rotation: 16
-    - _alpha_transparency: 0.19865085
+    - _alpha_transparency: 0.63308644
     m_Colors:
     - _Colour: {r: 1, g: 0, b: 0, a: 1}
     - _Direction: {r: 0.1, g: 0.1, b: 0, a: 0}
